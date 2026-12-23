@@ -1,17 +1,38 @@
 import { ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
-import { NavLink, Route, Routes } from 'react-router-dom'
+import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { request, type Dataset } from './api'
 import { ErrorNote } from './components/ui'
+import { AlertPage } from './pages/AlertPage'
 import { Alerts } from './pages/Alerts'
 import { Events } from './pages/Events'
+import { IncidentPage } from './pages/IncidentPage'
+import { Incidents } from './pages/Incidents'
+import { IpPage } from './pages/IpPage'
 import { Overview } from './pages/Overview'
 
 export default function App() {
-  const [dataset, setDataset] = useState<Dataset>('demo')
+  // Remembered for this tab, so reloading a live alert does not show it under the demo banner.
+  const [dataset, setDataset] = useState<Dataset>(() =>
+    sessionStorage.getItem('dataset') === 'live' ? 'live' : 'demo',
+  )
+  const location = useLocation()
+  const navigate = useNavigate()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [version, setVersion] = useState(0)
+
+  /** A detail page belongs to one dataset, so leave it when the dataset changes or is rebuilt. */
+  function leaveDetailPage() {
+    const [, section, id] = location.pathname.split('/')
+    if (id) navigate(section === 'ips' ? '/' : `/${section}`)
+  }
+
+  function choose(next: Dataset) {
+    sessionStorage.setItem('dataset', next)
+    setDataset(next)
+    leaveDetailPage()
+  }
 
   async function loadDemo() {
     setBusy(true)
@@ -19,6 +40,7 @@ export default function App() {
     try {
       await request('/demo/reset', { method: 'POST' })
       setVersion((v) => v + 1)
+      leaveDetailPage()
     } catch (failure) {
       setError((failure as Error).message)
     } finally {
@@ -37,12 +59,13 @@ export default function App() {
             {[
               ['/', 'Overview'],
               ['/alerts', 'Alerts'],
+              ['/incidents', 'Incidents'],
               ['/events', 'Events'],
             ].map(([to, label]) => (
               <NavLink
                 key={to}
                 to={to}
-                end
+                end={to === '/'}
                 className={({ isActive }) => `rounded-md px-3 py-1.5 ${isActive ? 'bg-raised text-ink' : 'text-muted'}`}
               >
                 {label}
@@ -56,7 +79,7 @@ export default function App() {
                   key={d}
                   type="button"
                   aria-pressed={dataset === d}
-                  onClick={() => setDataset(d)}
+                  onClick={() => choose(d)}
                   className={`px-3 py-1.5 capitalize ${dataset === d ? 'bg-accent text-base font-semibold' : 'text-muted'}`}
                 >
                   {d}
@@ -88,6 +111,10 @@ export default function App() {
         <Routes key={`${dataset}-${version}`}>
           <Route path="/" element={<Overview dataset={dataset} />} />
           <Route path="/alerts" element={<Alerts dataset={dataset} />} />
+          <Route path="/alerts/:id" element={<AlertPage />} />
+          <Route path="/incidents" element={<Incidents dataset={dataset} />} />
+          <Route path="/incidents/:id" element={<IncidentPage />} />
+          <Route path="/ips/:ip" element={<IpPage dataset={dataset} />} />
           <Route path="/events" element={<Events dataset={dataset} />} />
         </Routes>
       </main>

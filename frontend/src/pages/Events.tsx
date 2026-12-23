@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Dataset, EventPage, Summary } from '../api'
+import { IpLink } from '../components/IpLink'
 import { ErrorNote, Panel, Stat } from '../components/ui'
 import { formatTime } from '../format'
 import { useApi } from '../useApi'
@@ -83,7 +84,9 @@ export function Events({ dataset }: { dataset: Dataset }) {
                     {e.event_type.replaceAll('_', ' ')}
                   </td>
                   <td className="px-4 py-2">{e.username ?? '–'}</td>
-                  <td className="px-4 py-2 font-mono text-xs">{e.source_ip ?? '–'}</td>
+                  <td className="px-4 py-2 font-mono text-xs">
+                    <IpLink ip={e.source_ip} />
+                  </td>
                   <td className="px-4 py-2">{e.host ?? '–'}</td>
                   <td className="px-4 py-2 text-muted">{e.message}</td>
                 </tr>

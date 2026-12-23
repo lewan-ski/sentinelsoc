@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { STATUSES, type Alert, type Status } from '../api'
 import { formatTime } from '../format'
 import { SeverityBadge } from './badges'
@@ -22,7 +23,9 @@ export function AlertTable({ alerts, onStatus }: { alerts: Alert[]; onStatus?: (
                 <SeverityBadge severity={a.severity} />
               </td>
               <td className="px-4 py-2">
-                <p className="font-medium">{a.title}</p>
+                <Link to={`/alerts/${a.id}`} className="font-medium hover:text-accent">
+                  {a.title}
+                </Link>
                 <p className="text-xs text-muted">{a.description}</p>
               </td>
               <td className="px-4 py-2 font-mono text-xs">{a.mitre}</td>

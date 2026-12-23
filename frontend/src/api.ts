@@ -71,3 +71,45 @@ export interface Overview {
   timeline: HourBucket[]
   top_sources: { source_ip: string; failed: number; open_alerts: number }[]
 }
+
+export type IncidentStatus = 'open' | 'investigating' | 'contained' | 'closed'
+export const INCIDENT_STATUSES: IncidentStatus[] = ['open', 'investigating', 'contained', 'closed']
+
+export interface AlertDetail extends Alert {
+  dataset: Dataset
+  events: SecurityEvent[]
+  incident_id: number | null
+}
+
+export interface Incident {
+  id: number
+  dataset: Dataset
+  title: string
+  severity: Severity
+  status: IncidentStatus
+  created_at: string
+  updated_at: string
+  closed_at: string | null
+}
+
+export interface IncidentDetail extends Incident {
+  alerts: Alert[]
+  timeline: { time: string; kind: 'alert' | 'note' | 'system'; text: string }[]
+}
+
+export interface IpReport {
+  ip: string
+  classification: string
+  total_events: number
+  failed_logins: number
+  successful_logins: number
+  first_seen: string | null
+  last_seen: string | null
+  usernames: { name: string; count: number }[]
+  hosts: string[]
+  alerts: Alert[]
+  events: SecurityEvent[]
+}
+
+export const post = <T>(path: string, body: unknown, method = 'POST') =>
+  request<T>(path, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })

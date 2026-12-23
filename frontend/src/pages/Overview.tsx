@@ -34,7 +34,9 @@ export function Overview({ dataset }: { dataset: Dataset }) {
             {data?.top_sources.map((s) => (
               <li key={s.source_ip}>
                 <div className="flex justify-between gap-2">
-                  <span className="font-mono text-xs">{s.source_ip}</span>
+                  <Link to={`/ips/${s.source_ip}`} className="font-mono text-xs hover:text-accent">
+                    {s.source_ip}
+                  </Link>
                   <span className="tabular-nums text-muted">
                     {s.failed} failed{s.open_alerts > 0 && ` · ${s.open_alerts} open`}
                   </span>
