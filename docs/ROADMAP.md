@@ -1,6 +1,6 @@
 # Roadmap
 
-Each phase ends with passing tests and a push to GitHub.
+All five phases are built. Each ended with passing tests.
 
 | Phase | Scope | Done when |
 |---|---|---|

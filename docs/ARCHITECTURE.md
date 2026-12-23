@@ -13,6 +13,7 @@
 | `backend/app/ingest.py` | Stores events in the dataset the server chose |
 | `backend/app/detection/rules.py` | Detection rules as pure functions |
 | `backend/app/detection/engine.py` | Turns findings into alerts, without duplicates |
+| `backend/app/ai.py` | Builds evidence, asks Claude or applies rules, checks citations |
 | `backend/app/routers/` | HTTP endpoints |
 | `frontend/src/` | React UI; `useApi.ts` polls the API |
 | `frontend/nginx.conf` | Serves the UI and forwards `/api` to the backend |
@@ -45,6 +46,8 @@
 | `GET, PATCH /api/incidents/{id}` | Read an incident with its timeline, or change its status |
 | `POST /api/incidents/{id}/alerts` | Link another alert |
 | `POST /api/incidents/{id}/notes` | Add an analyst note |
+| `GET /api/analytics` | Alert and incident trends |
+| `POST /api/alerts/{id}/summary`, `POST /api/incidents/{id}/summary` | Summarise the stored evidence |
 
 Interactive docs: `http://127.0.0.1:8000/docs` when running the backend directly.
 
@@ -70,3 +73,21 @@ alert (new) --open incident--> open --> investigating --> contained --> closed
 - Linking an alert marks it *investigating* and raises the incident to the highest severity linked.
 - Closing requires a resolution and marks the alerts *resolved* (false positives stay as they are).
 - The timeline merges when the activity happened (alerts) with what the analyst did (notes).
+
+## AI summary flow
+
+```
+stored alerts + evidence (newest 100 events, long fields clipped)
+        |
+   AI on?  and (demo dataset, or live explicitly allowed)?
+      |no                         |yes
+      |                    Claude (no tools)
+      |                           |
+      |                  refusal or error? ---yes---> rules
+      v                           |no
+ rule-based summary        check cited event ids ---> summary + warnings
+```
+
+Text in a log can try to steer the model (prompt injection). The design assumes it might
+succeed: the worst outcome is a wrong summary that is labelled as AI-written, shown as
+plain text next to the evidence, with no ability to change data.

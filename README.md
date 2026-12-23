@@ -2,7 +2,9 @@
 
 An AI-assisted Security Operations Center dashboard: collect security events, detect suspicious behaviour, and investigate it.
 
-> **Status:** Phase 4 of 5. Ingestion, detection, the dashboard and investigation work. Analytics and AI summaries are [on the roadmap](docs/ROADMAP.md) and not built yet.
+![CI](https://github.com/lewan-ski/sentinelsoc/actions/workflows/ci.yml/badge.svg)
+
+![Dashboard showing open alerts, a login timeline and the alerts that need attention first](docs/screenshots/dashboard.png)
 
 ## Mission
 
@@ -17,8 +19,18 @@ Security analysts spend much of their day deciding which of many log lines matte
 - Has an alert queue with severity and status filters, and a searchable event browser.
 - Shows each alert with its evidence, and everything stored about a source IP.
 - Tracks incidents: group alerts, move them through open, investigating, contained and closed, add notes and read one timeline. Closing needs a written resolution.
+- Charts alerts by rule, ATT&CK technique and status, the most targeted accounts, false positive rate and time to close.
+- Writes an investigation summary on request: by Claude if you enable it, by plain rules if you do not.
 
 All demo data is **synthetic**: messages are tagged `[SYNTHETIC]`, IP addresses come from the documentation ranges, and users and hosts are invented. Nothing in it is a real attack.
+
+## Screenshots
+
+| Alert with its evidence | Incident timeline |
+|---|---|
+| ![Alert detail](docs/screenshots/alert.png) | ![Incident](docs/screenshots/incident.png) |
+
+![Analytics](docs/screenshots/analytics.png)
 
 ## How it works
 
@@ -69,6 +81,25 @@ curl -X POST http://127.0.0.1:8080/api/events/auth-log \
 
 Only send logs from systems you own or are authorised to monitor.
 
+## AI summaries (optional)
+
+Off by default. The app is fully usable without them.
+
+To enable them, set `AI_SUMMARIES=true` and give the backend Claude API credentials: run
+`ant auth login` ([CLI quickstart](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)),
+or set `ANTHROPIC_API_KEY`. With Docker, put the key in `.env`. The default model is
+`claude-opus-5-6` (change it with `AI_MODEL`); it needs 30-day data retention on your API
+organisation, and each summary is a billed request.
+
+What protects the analyst:
+
+- Demo evidence can be summarised once AI is on. **Live evidence is not sent** unless you also set `AI_ALLOW_LIVE_DATA=true`.
+- Log text is sent as data, never as instructions, and the model has no tools.
+- Every event id the model cites is checked against the evidence; unknown ones raise a warning.
+- Each summary says whether AI or rules wrote it. Refusals and errors fall back to rules.
+
+These reduce the risk of a misleading summary but do not remove it. Check claims against the evidence.
+
 ## Tests
 
 ```bash
@@ -81,6 +112,7 @@ cd backend && python -m pytest
 - Live ingestion is off until you set an API key.
 - Write requests sent from another website are refused, but anyone who can reach the port can still change alerts and incidents.
 - This is a learning and portfolio project, not a replacement for a production SIEM.
+- The AI path is tested against a simulated API, not the live service.
 
 ## Licence
 
