@@ -1,0 +1,73 @@
+import { ShieldCheck } from 'lucide-react'
+import { useState } from 'react'
+import { request, type Dataset } from './api'
+import { ErrorNote } from './components/ui'
+import { Events } from './pages/Events'
+
+export default function App() {
+  const [dataset, setDataset] = useState<Dataset>('demo')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [version, setVersion] = useState(0)
+
+  async function loadDemo() {
+    setBusy(true)
+    setError(null)
+    try {
+      await request('/demo/reset', { method: 'POST' })
+      setVersion((v) => v + 1)
+    } catch (failure) {
+      setError((failure as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="min-h-screen">
+      <header className="border-b border-line bg-panel">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-3">
+          <span className="flex items-center gap-2 text-lg font-semibold">
+            <ShieldCheck className="text-accent" aria-hidden /> SentinelSOC
+          </span>
+          <div className="ml-auto flex items-center gap-2 text-sm">
+            <div role="group" aria-label="Dataset" className="flex overflow-hidden rounded-md border border-line">
+              {(['demo', 'live'] as const).map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  aria-pressed={dataset === d}
+                  onClick={() => setDataset(d)}
+                  className={`px-3 py-1.5 capitalize ${dataset === d ? 'bg-accent text-base font-semibold' : 'text-muted'}`}
+                >
+                  {d}
+                </button>
+              ))}
+            </div>
+            {dataset === 'demo' && (
+              <button
+                type="button"
+                onClick={loadDemo}
+                disabled={busy}
+                className="rounded-md border border-line bg-raised px-3 py-1.5 disabled:opacity-50"
+              >
+                {busy ? 'Loading…' : 'Load demo data'}
+              </button>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {dataset === 'demo' && (
+        <p className="border-b border-medium/30 bg-medium/10 px-4 py-1.5 text-center text-xs text-medium">
+          Synthetic demo data. These are not real attacks.
+        </p>
+      )}
+
+      <main className="mx-auto max-w-7xl space-y-4 px-4 py-6">
+        {error && <ErrorNote message={error} />}
+        <Events key={`${dataset}-${version}`} dataset={dataset} />
+      </main>
+    </div>
+  )
+}
