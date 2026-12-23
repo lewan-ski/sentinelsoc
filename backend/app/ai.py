@@ -130,10 +130,11 @@ def summarise(dataset: str, alerts: list[Alert], events: list[Event]) -> Summary
     evidence = build_evidence(dataset, alerts, events)
     reason = None
 
-    if not settings.ai_summaries:
-        reason = "AI summaries are off. Set AI_SUMMARIES=true to enable them."
-    elif dataset == Dataset.live.value and not settings.ai_allow_live_data:
-        reason = "Live data is not sent to an AI service unless AI_ALLOW_LIVE_DATA=true."
+    if dataset != Dataset.live.value:
+        # Checked first: no setting can make demo data cost money.
+        reason = "AI is not used for demo data. It works only on your own live data, with your own API key."
+    elif not settings.ai_summaries:
+        reason = "AI summaries are off. They need your own Claude API key and AI_SUMMARIES=true."
     else:
         try:
             text, model, warnings = ask_claude(evidence, settings.ai_model)

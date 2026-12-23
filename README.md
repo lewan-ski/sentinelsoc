@@ -20,7 +20,7 @@ Security analysts spend much of their day deciding which of many log lines matte
 - Shows each alert with its evidence, and everything stored about a source IP.
 - Tracks incidents: group alerts, move them through open, investigating, contained and closed, add notes and read one timeline. Closing needs a written resolution.
 - Charts alerts by rule, ATT&CK technique and status, the most targeted accounts, false positive rate and time to close.
-- Writes an investigation summary on request: by Claude if you enable it, by plain rules if you do not.
+- Writes a rule-based investigation summary on request. AI summaries are optional, need your own API key and are not available for demo data.
 
 All demo data is **synthetic**: messages are tagged `[SYNTHETIC]`, IP addresses come from the documentation ranges, and users and hosts are invented. Nothing in it is a real attack.
 
@@ -81,19 +81,21 @@ curl -X POST http://127.0.0.1:8080/api/events/auth-log \
 
 Only send logs from systems you own or are authorised to monitor.
 
-## AI summaries (optional)
+## AI summaries (bring your own API key)
 
-Off by default. The app is fully usable without them.
+**AI summaries do not work on the demo data.** The demo always shows the rule-based summary,
+makes no API calls and costs nothing. No API key is included with this project.
 
-To enable them, set `AI_SUMMARIES=true` and give the backend Claude API credentials: run
-`ant auth login` ([CLI quickstart](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)),
-or set `ANTHROPIC_API_KEY`. With Docker, put the key in `.env`. The default model is
-`claude-opus-5-6` (change it with `AI_MODEL`); it needs 30-day data retention on your API
-organisation, and each summary is a billed request.
+To use AI on your own live data you need your own Claude API key, and each summary is billed to it.
+Set `AI_SUMMARIES=true` and `ANTHROPIC_API_KEY` (with Docker, in `.env`). Signing in with
+`ant auth login` ([CLI quickstart](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart))
+also works. The default model is `claude-opus-5-6` (change it with `AI_MODEL`); it needs 30-day data
+retention on your API organisation. Setting a spend limit in the Claude Console is a good idea.
 
-What protects the analyst:
+What protects you:
 
-- Demo evidence can be summarised once AI is on. **Live evidence is not sent** unless you also set `AI_ALLOW_LIVE_DATA=true`.
+- AI is off until you turn it on, and turning it on **sends evidence from live data to the Claude API**.
+- A request is made only when you press **Summarise**.
 - Log text is sent as data, never as instructions, and the model has no tools.
 - Every event id the model cites is checked against the evidence; unknown ones raise a warning.
 - Each summary says whether AI or rules wrote it. Refusals and errors fall back to rules.

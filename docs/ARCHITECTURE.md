@@ -79,7 +79,7 @@ alert (new) --open incident--> open --> investigating --> contained --> closed
 ```
 stored alerts + evidence (newest 100 events, long fields clipped)
         |
-   AI on?  and (demo dataset, or live explicitly allowed)?
+   live dataset  and  AI_SUMMARIES=true?   (demo data never reaches the AI)
       |no                         |yes
       |                    Claude (no tools)
       |                           |
