@@ -40,6 +40,11 @@
 | `PATCH /api/alerts/{id}` | Change an alert's status |
 | `GET /api/rules` | The detection rules |
 | `GET /api/overview` | Dashboard counts, timeline and top sources |
+| `GET /api/ips/{ip}` | Stored activity and alerts for one address |
+| `GET, POST /api/incidents` | List incidents, or open one from alerts |
+| `GET, PATCH /api/incidents/{id}` | Read an incident with its timeline, or change its status |
+| `POST /api/incidents/{id}/alerts` | Link another alert |
+| `POST /api/incidents/{id}/notes` | Add an analyst note |
 
 Interactive docs: `http://127.0.0.1:8000/docs` when running the backend directly.
 
@@ -54,3 +59,14 @@ Interactive docs: `http://127.0.0.1:8000/docs` when running the backend directly
 | SSOC-005 Privilege use after it | `sudo` by that account within 30 min | Critical | T1548.003 | The same user doing normal admin work |
 
 Limits: thresholds are fixed in `rules.py`; a run reads the newest 50,000 authentication events; slow attacks below the thresholds are not detected; uploading the same log twice stores it twice.
+
+## Incident workflow
+
+```
+alert (new) --open incident--> open --> investigating --> contained --> closed
+```
+
+- An alert belongs to at most one incident, and both are in the same dataset.
+- Linking an alert marks it *investigating* and raises the incident to the highest severity linked.
+- Closing requires a resolution and marks the alerts *resolved* (false positives stay as they are).
+- The timeline merges when the activity happened (alerts) with what the analyst did (notes).
