@@ -39,7 +39,7 @@ export function Analytics({ dataset }: { dataset: Dataset }) {
         <Stat label="Incidents closed" value={data?.closed_incidents ?? '–'} tone="text-ok" />
         <Stat
           label="Mean time to close"
-          value={minutes == null ? '–' : minutes < 60 ? `${Math.round(minutes)} min` : `${(minutes / 60).toFixed(1)} h`}
+          value={minutes == null ? '–' : minutes < 1 ? '< 1 min' : minutes < 60 ? `${Math.round(minutes)} min` : `${(minutes / 60).toFixed(1)} h`}
           tone="text-accent"
         />
       </div>
