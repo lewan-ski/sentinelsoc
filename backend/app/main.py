@@ -6,7 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from . import db, models  # noqa: F401  (models registers the tables)
-from .routers import alerts, events, incidents, ips, overview
+from .routers import alerts, analytics, events, incidents, ips, overview
 
 
 @asynccontextmanager
@@ -31,6 +31,7 @@ app.include_router(alerts.router)
 app.include_router(overview.router)
 app.include_router(incidents.router)
 app.include_router(ips.router)
+app.include_router(analytics.router)
 
 
 @app.get("/api/health")

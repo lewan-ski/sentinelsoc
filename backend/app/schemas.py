@@ -247,3 +247,15 @@ class IpReport(BaseModel):
     hosts: list[str]
     alerts: list[AlertOut]
     events: list[EventOut]
+
+
+class Analytics(BaseModel):
+    dataset: Dataset
+    total_alerts: int
+    false_positive_rate: float
+    closed_incidents: int
+    mean_minutes_to_close: float | None
+    by_rule: list[NameCount]
+    by_technique: list[NameCount]
+    by_status: list[NameCount]
+    targeted_accounts: list[NameCount]

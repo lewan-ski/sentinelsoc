@@ -4,6 +4,7 @@ import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-d
 import { request, type Dataset } from './api'
 import { ErrorNote } from './components/ui'
 import { AlertPage } from './pages/AlertPage'
+import { Analytics } from './pages/Analytics'
 import { Alerts } from './pages/Alerts'
 import { Events } from './pages/Events'
 import { IncidentPage } from './pages/IncidentPage'
@@ -55,12 +56,13 @@ export default function App() {
           <span className="flex items-center gap-2 text-lg font-semibold">
             <ShieldCheck className="text-accent" aria-hidden /> SentinelSOC
           </span>
-          <nav aria-label="Main" className="flex gap-1 text-sm">
+          <nav aria-label="Main" className="flex flex-wrap gap-1 text-sm">
             {[
               ['/', 'Overview'],
               ['/alerts', 'Alerts'],
               ['/incidents', 'Incidents'],
               ['/events', 'Events'],
+              ['/analytics', 'Analytics'],
             ].map(([to, label]) => (
               <NavLink
                 key={to}
@@ -116,6 +118,7 @@ export default function App() {
           <Route path="/incidents/:id" element={<IncidentPage />} />
           <Route path="/ips/:ip" element={<IpPage dataset={dataset} />} />
           <Route path="/events" element={<Events dataset={dataset} />} />
+          <Route path="/analytics" element={<Analytics dataset={dataset} />} />
         </Routes>
       </main>
     </div>

@@ -113,3 +113,14 @@ export interface IpReport {
 
 export const post = <T>(path: string, body: unknown, method = 'POST') =>
   request<T>(path, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+
+export interface Analytics {
+  total_alerts: number
+  false_positive_rate: number
+  closed_incidents: number
+  mean_minutes_to_close: number | null
+  by_rule: { name: string; count: number }[]
+  by_technique: { name: string; count: number }[]
+  by_status: { name: string; count: number }[]
+  targeted_accounts: { name: string; count: number }[]
+}
