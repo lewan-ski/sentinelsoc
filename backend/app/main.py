@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from . import db, models  # noqa: F401  (models registers the tables)
-from .routers import events
+from .routers import alerts, events
 
 
 @asynccontextmanager
@@ -14,8 +14,9 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="SentinelSOC API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="SentinelSOC API", version="0.2.0", lifespan=lifespan)
 app.include_router(events.router)
+app.include_router(alerts.router)
 
 
 @app.get("/api/health")

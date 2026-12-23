@@ -2,7 +2,7 @@
 
 An AI-assisted Security Operations Center dashboard: collect security events, detect suspicious behaviour, and investigate it.
 
-> **Status:** Phase 1 of 5. Ingestion and event browsing work. Detection, the dashboard, incidents and AI summaries are [on the roadmap](docs/ROADMAP.md) and not built yet.
+> **Status:** Phase 2 of 5. Ingestion, event browsing and detection (API) work. The dashboard, incidents and AI summaries are [on the roadmap](docs/ROADMAP.md) and not built yet.
 
 ## Mission
 
@@ -12,6 +12,7 @@ Security analysts spend much of their day deciding which of many log lines matte
 
 - Accepts events as JSON or as raw Linux `auth.log` lines (OpenSSH and sudo).
 - Keeps two datasets apart: **demo** (synthetic) and **live** (what you send in).
+- Runs five detection rules (repeated failures, brute force, password spraying, success after failures, privilege use), each mapped to MITRE ATT&CK and [documented with its false positives](docs/ARCHITECTURE.md#detection-rules).
 - Lists and searches events in a dark, responsive web UI.
 
 All demo data is **synthetic**: messages are tagged `[SYNTHETIC]`, IP addresses come from the documentation ranges, and users and hosts are invented. Nothing in it is a real attack.

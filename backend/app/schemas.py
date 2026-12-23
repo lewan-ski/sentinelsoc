@@ -73,3 +73,61 @@ class Summary(BaseModel):
     failed_logins: int
     successful_logins: int
     unique_source_ips: int
+
+
+class Severity(StrEnum):
+    critical = "critical"
+    high = "high"
+    medium = "medium"
+    low = "low"
+
+
+class Status(StrEnum):
+    new = "new"
+    investigating = "investigating"
+    resolved = "resolved"
+    false_positive = "false_positive"
+
+
+class RuleOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    name: str
+    mitre: str
+    description: str
+
+
+class AlertOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    dataset: Dataset
+    rule_id: str
+    rule_name: str
+    mitre: str
+    severity: Severity
+    status: Status
+    title: str
+    description: str
+    source_ip: str | None
+    username: str | None
+    host: str | None
+    first_seen: datetime
+    last_seen: datetime
+    event_count: int
+
+
+class AlertDetail(AlertOut):
+    events: list[EventOut]
+
+
+class AlertPage(BaseModel):
+    total: int
+    items: list[AlertOut]
+
+
+class AlertUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: Status

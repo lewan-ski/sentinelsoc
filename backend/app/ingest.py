@@ -2,6 +2,7 @@
 
 from sqlalchemy.orm import Session
 
+from .detection.engine import run_detection
 from .models import Event
 from .schemas import Dataset, EventIn
 
@@ -12,4 +13,5 @@ def store_events(session: Session, events: list[EventIn], dataset: Dataset) -> i
         for e in events
     )
     session.commit()
+    run_detection(session, dataset)
     return len(events)
