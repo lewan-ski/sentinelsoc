@@ -10,7 +10,7 @@ from ..config import get_settings
 from ..db import get_session
 from ..demo import generate
 from ..ingest import store_events
-from ..models import Alert, AlertEvent, Event
+from ..models import Alert, AlertEvent, Event, Incident, IncidentAlert, IncidentNote
 from ..parsers import parse_auth_line
 from ..schemas import Dataset, EventBatch, EventPage, EventType, IngestResult, Summary
 
@@ -54,6 +54,10 @@ def reset_demo(session: Session = Depends(get_session)):
     """Replace the demo dataset with fresh synthetic events. Live data is untouched."""
     demo = Dataset.demo.value
     demo_alerts = select(Alert.id).where(Alert.dataset == demo)
+    demo_incidents = select(Incident.id).where(Incident.dataset == demo)
+    session.execute(delete(IncidentNote).where(IncidentNote.incident_id.in_(demo_incidents)))
+    session.execute(delete(IncidentAlert).where(IncidentAlert.incident_id.in_(demo_incidents)))
+    session.execute(delete(Incident).where(Incident.dataset == demo))
     session.execute(delete(AlertEvent).where(AlertEvent.alert_id.in_(demo_alerts)))
     session.execute(delete(Alert).where(Alert.dataset == demo))
     session.execute(delete(Event).where(Event.dataset == demo))

@@ -2,10 +2,11 @@
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 
 from . import db, models  # noqa: F401  (models registers the tables)
-from .routers import alerts, events, overview
+from .routers import alerts, events, incidents, ips, overview
 
 
 @asynccontextmanager
@@ -14,10 +15,22 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="SentinelSOC API", version="0.3.0", lifespan=lifespan)
+app = FastAPI(title="SentinelSOC API", version="0.4.0", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def block_cross_site_writes(request: Request, call_next):
+    # There is no login, so stop other websites from changing data through the analyst's browser.
+    if request.method not in ("GET", "HEAD", "OPTIONS") and request.headers.get("sec-fetch-site") == "cross-site":
+        return JSONResponse({"detail": "Cross-site requests are not allowed."}, status_code=403)
+    return await call_next(request)
+
+
 app.include_router(events.router)
 app.include_router(alerts.router)
 app.include_router(overview.router)
+app.include_router(incidents.router)
+app.include_router(ips.router)
 
 
 @app.get("/api/health")

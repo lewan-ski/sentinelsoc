@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from ..db import get_session
 from ..detection.rules import RULES
-from ..models import Alert, AlertEvent, Event
+from ..models import Alert, AlertEvent, Event, IncidentAlert
 from ..schemas import AlertDetail, AlertOut, AlertPage, AlertUpdate, Dataset, RuleOut, Severity, Status
 
 router = APIRouter(prefix="/api")
@@ -60,7 +60,8 @@ def get_alert(alert_id: int, session: Session = Depends(get_session)):
         .where(AlertEvent.alert_id == alert.id)
         .order_by(Event.timestamp, Event.id)
     ).all()
-    return AlertDetail(**AlertOut.model_validate(alert).model_dump(), events=events)
+    incident_id = session.scalar(select(IncidentAlert.incident_id).where(IncidentAlert.alert_id == alert.id))
+    return AlertDetail(**AlertOut.model_validate(alert).model_dump(), events=events, incident_id=incident_id)
 
 
 @router.patch("/alerts/{alert_id}", response_model=AlertOut)

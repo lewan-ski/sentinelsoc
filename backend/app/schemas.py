@@ -3,8 +3,9 @@
 from datetime import datetime
 from enum import StrEnum
 from ipaddress import ip_address
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 
 class Dataset(StrEnum):
@@ -120,6 +121,7 @@ class AlertOut(BaseModel):
 
 class AlertDetail(AlertOut):
     events: list[EventOut]
+    incident_id: int | None = None
 
 
 class AlertPage(BaseModel):
@@ -159,3 +161,89 @@ class Overview(BaseModel):
     by_severity: SeverityCounts
     timeline: list[HourBucket]
     top_sources: list[SourceRow]
+
+
+NonBlank = StringConstraints(strip_whitespace=True, min_length=1)
+
+
+class IncidentStatus(StrEnum):
+    open = "open"
+    investigating = "investigating"
+    contained = "contained"
+    closed = "closed"
+
+
+class IncidentCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    title: Annotated[str, NonBlank] = Field(max_length=200)
+    alert_ids: list[int] = Field(min_length=1, max_length=50)
+
+
+class IncidentAddAlert(BaseModel):
+    alert_id: int
+
+
+class IncidentUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: IncidentStatus
+    resolution: str | None = Field(default=None, max_length=4000)
+
+
+class NoteCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    body: Annotated[str, NonBlank] = Field(max_length=4000)
+
+
+class NoteOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    kind: str
+    body: str
+    created_at: datetime
+
+
+class IncidentOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    dataset: Dataset
+    title: str
+    severity: Severity
+    status: IncidentStatus
+    created_at: datetime
+    updated_at: datetime
+    closed_at: datetime | None
+
+
+class TimelineEntry(BaseModel):
+    time: datetime
+    kind: str  # "alert", "note" or "system"
+    text: str
+
+
+class IncidentDetail(IncidentOut):
+    alerts: list[AlertOut]
+    timeline: list[TimelineEntry]
+
+
+class NameCount(BaseModel):
+    name: str
+    count: int
+
+
+class IpReport(BaseModel):
+    ip: str
+    classification: str
+    total_events: int
+    failed_logins: int
+    successful_logins: int
+    first_seen: datetime | None
+    last_seen: datetime | None
+    usernames: list[NameCount]
+    hosts: list[str]
+    alerts: list[AlertOut]
+    events: list[EventOut]
