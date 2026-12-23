@@ -31,3 +31,43 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
   return response.json() as Promise<T>
 }
+
+export type Severity = 'critical' | 'high' | 'medium' | 'low'
+export type Status = 'new' | 'investigating' | 'resolved' | 'false_positive'
+export const STATUSES: Status[] = ['new', 'investigating', 'resolved', 'false_positive']
+
+export interface Alert {
+  id: number
+  rule_id: string
+  rule_name: string
+  mitre: string
+  severity: Severity
+  status: Status
+  title: string
+  description: string
+  source_ip: string | null
+  username: string | null
+  host: string | null
+  first_seen: string
+  last_seen: string
+  event_count: number
+}
+
+export interface AlertPage {
+  total: number
+  items: Alert[]
+}
+
+export interface HourBucket {
+  hour: string
+  failed: number
+  success: number
+}
+
+export interface Overview {
+  total_events: number
+  open_alerts: number
+  by_severity: Record<Severity, number>
+  timeline: HourBucket[]
+  top_sources: { source_ip: string; failed: number; open_alerts: number }[]
+}

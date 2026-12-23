@@ -39,6 +39,7 @@
 | `GET /api/alerts/{id}` | One alert with its evidence events |
 | `PATCH /api/alerts/{id}` | Change an alert's status |
 | `GET /api/rules` | The detection rules |
+| `GET /api/overview` | Dashboard counts, timeline and top sources |
 
 Interactive docs: `http://127.0.0.1:8000/docs` when running the backend directly.
 

@@ -131,3 +131,31 @@ class AlertUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     status: Status
+
+
+class SeverityCounts(BaseModel):
+    critical: int = 0
+    high: int = 0
+    medium: int = 0
+    low: int = 0
+
+
+class HourBucket(BaseModel):
+    hour: datetime
+    failed: int
+    success: int
+
+
+class SourceRow(BaseModel):
+    source_ip: str
+    failed: int
+    open_alerts: int
+
+
+class Overview(BaseModel):
+    dataset: Dataset
+    total_events: int
+    open_alerts: int
+    by_severity: SeverityCounts
+    timeline: list[HourBucket]
+    top_sources: list[SourceRow]

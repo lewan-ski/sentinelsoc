@@ -1,8 +1,11 @@
 import { ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
+import { NavLink, Route, Routes } from 'react-router-dom'
 import { request, type Dataset } from './api'
 import { ErrorNote } from './components/ui'
+import { Alerts } from './pages/Alerts'
 import { Events } from './pages/Events'
+import { Overview } from './pages/Overview'
 
 export default function App() {
   const [dataset, setDataset] = useState<Dataset>('demo')
@@ -30,6 +33,22 @@ export default function App() {
           <span className="flex items-center gap-2 text-lg font-semibold">
             <ShieldCheck className="text-accent" aria-hidden /> SentinelSOC
           </span>
+          <nav aria-label="Main" className="flex gap-1 text-sm">
+            {[
+              ['/', 'Overview'],
+              ['/alerts', 'Alerts'],
+              ['/events', 'Events'],
+            ].map(([to, label]) => (
+              <NavLink
+                key={to}
+                to={to}
+                end
+                className={({ isActive }) => `rounded-md px-3 py-1.5 ${isActive ? 'bg-raised text-ink' : 'text-muted'}`}
+              >
+                {label}
+              </NavLink>
+            ))}
+          </nav>
           <div className="ml-auto flex items-center gap-2 text-sm">
             <div role="group" aria-label="Dataset" className="flex overflow-hidden rounded-md border border-line">
               {(['demo', 'live'] as const).map((d) => (
@@ -66,7 +85,11 @@ export default function App() {
 
       <main className="mx-auto max-w-7xl space-y-4 px-4 py-6">
         {error && <ErrorNote message={error} />}
-        <Events key={`${dataset}-${version}`} dataset={dataset} />
+        <Routes key={`${dataset}-${version}`}>
+          <Route path="/" element={<Overview dataset={dataset} />} />
+          <Route path="/alerts" element={<Alerts dataset={dataset} />} />
+          <Route path="/events" element={<Events dataset={dataset} />} />
+        </Routes>
       </main>
     </div>
   )
