@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { INCIDENT_STATUSES, post, type IncidentDetail, type IncidentStatus } from '../api'
 import { AlertTable } from '../components/AlertTable'
 import { SeverityBadge } from '../components/badges'
+import { SummaryPanel } from '../components/SummaryPanel'
 import { ErrorNote, Panel } from '../components/ui'
 import { formatTime } from '../format'
 import { useApi } from '../useApi'
@@ -102,6 +103,11 @@ export function IncidentPage() {
           </form>
         </Panel>
       )}
+
+      <SummaryPanel
+        path={`/incidents/${data.id}/summary`}
+        onSave={(text) => save(`/incidents/${id}/notes`, { body: text.slice(0, 4000) }, 'POST', () => {})}
+      />
 
       <Panel title="Linked alerts">
         <AlertTable alerts={data.alerts} />

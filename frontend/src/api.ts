@@ -124,3 +124,10 @@ export interface Analytics {
   by_status: { name: string; count: number }[]
   targeted_accounts: { name: string; count: number }[]
 }
+
+export interface SummaryResult {
+  source: 'ai' | 'rules'
+  model: string | null
+  text: string
+  warnings: string[]
+}

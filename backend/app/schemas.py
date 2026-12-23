@@ -259,3 +259,10 @@ class Analytics(BaseModel):
     by_technique: list[NameCount]
     by_status: list[NameCount]
     targeted_accounts: list[NameCount]
+
+
+class SummaryOut(BaseModel):
+    source: str  # "ai" or "rules"
+    model: str | None
+    text: str
+    warnings: list[str]

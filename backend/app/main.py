@@ -6,7 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from . import db, models  # noqa: F401  (models registers the tables)
-from .routers import alerts, analytics, events, incidents, ips, overview
+from .routers import alerts, analytics, events, incidents, ips, overview, summaries
 
 
 @asynccontextmanager
@@ -15,7 +15,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="SentinelSOC API", version="0.4.0", lifespan=lifespan)
+app = FastAPI(title="SentinelSOC API", version="1.0.0", lifespan=lifespan)
 
 
 @app.middleware("http")
@@ -32,6 +32,7 @@ app.include_router(overview.router)
 app.include_router(incidents.router)
 app.include_router(ips.router)
 app.include_router(analytics.router)
+app.include_router(summaries.router)
 
 
 @app.get("/api/health")

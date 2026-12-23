@@ -4,6 +4,7 @@ import { STATUSES, post, type AlertDetail, type Incident, type IncidentDetail, t
 import { SeverityBadge } from '../components/badges'
 import { EvidenceTable } from '../components/EvidenceTable'
 import { IpLink } from '../components/IpLink'
+import { SummaryPanel } from '../components/SummaryPanel'
 import { ErrorNote, Panel } from '../components/ui'
 import { formatTime } from '../format'
 import { useApi } from '../useApi'
@@ -53,6 +54,8 @@ export function AlertPage() {
         </Panel>
         <Triage alert={data} onChange={alert.reload} />
       </div>
+
+      <SummaryPanel path={`/alerts/${data.id}/summary`} />
 
       <Panel title={`Evidence (${data.events.length} events)`}>
         <EvidenceTable events={data.events} />
