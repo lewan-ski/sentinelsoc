@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 250" width="890" height="250" role="img" aria-label="Logs go into FastAPI, which stores them in PostgreSQL and runs detection rules. The React dashboard uses its REST API. The Claude API is optional and used for live data only.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker></defs>
+<rect width="890" height="250" rx="12" fill="#070d19"/>
+<rect x="20" y="30" width="180" height="56" rx="8" fill="#132036" stroke="#2b3f61"/>
+<text x="110.0" y="54.0" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="600" font-family="Segoe UI, Helvetica, Arial, sans-serif">auth.log / JSON</text>
+<text x="110.0" y="73.0" text-anchor="middle" fill="#9db0cc" font-size="12" font-family="Segoe UI, Helvetica, Arial, sans-serif">your logs</text>
+<rect x="350" y="30" width="190" height="56" rx="8" fill="#132036" stroke="#2b3f61"/>
+<text x="445.0" y="54.0" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="600" font-family="Segoe UI, Helvetica, Arial, sans-serif">FastAPI</text>
+<text x="445.0" y="73.0" text-anchor="middle" fill="#9db0cc" font-size="12" font-family="Segoe UI, Helvetica, Arial, sans-serif">validate, parse, serve</text>
+<rect x="690" y="30" width="180" height="56" rx="8" fill="#132036" stroke="#2b3f61"/>
+<text x="780.0" y="54.0" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="600" font-family="Segoe UI, Helvetica, Arial, sans-serif">PostgreSQL</text>
+<text x="780.0" y="73.0" text-anchor="middle" fill="#9db0cc" font-size="12" font-family="Segoe UI, Helvetica, Arial, sans-serif">events, alerts, cases</text>
+<rect x="350" y="170" width="190" height="56" rx="8" fill="#132036" stroke="#2b3f61"/>
+<text x="445.0" y="194.0" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="600" font-family="Segoe UI, Helvetica, Arial, sans-serif">Detection rules</text>
+<text x="445.0" y="213.0" text-anchor="middle" fill="#9db0cc" font-size="12" font-family="Segoe UI, Helvetica, Arial, sans-serif">plain Python functions</text>
+<rect x="20" y="170" width="180" height="56" rx="8" fill="#132036" stroke="#2b3f61"/>
+<text x="110.0" y="194.0" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="600" font-family="Segoe UI, Helvetica, Arial, sans-serif">React + Tailwind</text>
+<text x="110.0" y="213.0" text-anchor="middle" fill="#9db0cc" font-size="12" font-family="Segoe UI, Helvetica, Arial, sans-serif">analyst dashboard</text>
+<rect x="690" y="170" width="180" height="56" rx="8" fill="#132036" stroke="#2b3f61"/>
+<text x="780.0" y="194.0" text-anchor="middle" fill="#e6edf7" font-size="15" font-weight="600" font-family="Segoe UI, Helvetica, Arial, sans-serif">Claude API</text>
+<text x="780.0" y="213.0" text-anchor="middle" fill="#9db0cc" font-size="12" font-family="Segoe UI, Helvetica, Arial, sans-serif">optional, live data only</text>
+<line x1="202" y1="58" x2="347" y2="58" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="274.5" y="50.0" text-anchor="middle" fill="#9db0cc" font-size="12" font-family="Segoe UI, Helvetica, Arial, sans-serif">API key</text>
+<line x1="542" y1="58" x2="687" y2="58" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+<line x1="445" y1="88" x2="445" y2="167" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+<line x1="198" y1="174" x2="352" y2="88" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="258" y="120" text-anchor="middle" fill="#9db0cc" font-size="12" font-family="Segoe UI, Helvetica, Arial, sans-serif">REST</text>
+<line x1="538" y1="88" x2="692" y2="174" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="634" y="120" text-anchor="middle" fill="#9db0cc" font-size="12" font-family="Segoe UI, Helvetica, Arial, sans-serif">opt-in</text>
+</svg>

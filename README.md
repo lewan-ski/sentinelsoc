@@ -23,10 +23,7 @@
 
 Security analysts spend much of their day deciding which of many log lines matter. SentinelSOC shows that whole workflow end to end, in a codebase small enough to read in one sitting. Every alert can be traced to the exact events that caused it, and every rule can be explained and tested.
 
-```mermaid
-flowchart LR
-    A[Ingest logs] --> B[Detect] --> C[Triage] --> D[Investigate] --> E[Close with notes]
-```
+<img src="docs/workflow.svg" alt="Workflow: ingest logs, detect, triage, investigate, close with notes" width="100%">
 
 ## ✨ Features
 
@@ -127,15 +124,7 @@ Each rule is a plain function in [`rules.py`](backend/app/detection/rules.py), t
 
 ## 🏗 Architecture
 
-```mermaid
-flowchart LR
-    L[auth.log / JSON] -->|API key| API[FastAPI]
-    API --> DB[(PostgreSQL)]
-    API --> R[Detection rules]
-    R --> DB
-    UI[React + Tailwind] <-->|REST| API
-    API -.->|opt-in, live data only| AI[Claude API]
-```
+<img src="docs/architecture.svg" alt="Architecture: logs, FastAPI, PostgreSQL, detection rules, React dashboard and an optional Claude API" width="100%">
 
 ```
 backend/app/     API, detection rules, log parser, summaries
